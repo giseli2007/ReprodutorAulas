@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAFAFA">
+
+    <!-- Barra Superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#00695C"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_headphone"
+            app:tint="#FFFFFF"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Ícone Aulas" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aulas em áudio"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- TELA 1: SELEÇÃO DE AULA -->
+    <LinearLayout
+        android:id="@+id/layoutSelecao"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Escolha uma aula"
+            android:textColor="#111111"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupAulas"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <RadioButton
+                android:id="@+id/rbAula1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_selecao"
+                android:buttonTint="#00695C"
+                android:checked="true"
+                android:padding="16dp"
+                android:text="O que é um Service?\n01:40"
+                android:textColor="#111111"
+                android:textSize="16sp"
+                android:layout_marginBottom="12dp" />
+
+            <RadioButton
+                android:id="@+id/rbAula2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_selecao"
+                android:buttonTint="#00695C"
+                android:padding="16dp"
+                android:text="Notificações no Android\n01:20"
+                android:textColor="#111111"
+                android:textSize="16sp" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnReproduzir"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:backgroundTint="#00695C"
+            android:text="▶  Reproduzir"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- TELA 2: EM REPRODUÇÃO -->
+    <LinearLayout
+        android:id="@+id/layoutReproducao"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Seu ícone de fone de ouvido em destaque -->
+        <ImageView
+            android:id="@+id/imgHeadphone"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:src="@drawable/ic_headphone"
+            app:tint="#00695C"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Fone de ouvido" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Em reprodução"
+            android:textColor="#666666"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/txtTituloAulaAtual"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="O que é um Service?"
+            android:textColor="#111111"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="32dp" />
+
+        <ProgressBar
+            android:id="@+id/progressBarAula"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:progressTint="#00695C"
+            android:progressBackgroundTint="#DCE6E4"
+            android:max="100"
+            android:progress="0"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/txtTempo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00 de 00:00"
+            android:textColor="#444444"
+            android:textSize="16sp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnEncerrar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:backgroundTint="#00695C"
+            android:text="■  Encerrar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>
